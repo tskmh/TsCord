@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "TsCord",
+    "slug": "tscord",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.tskmh.tscord",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.tskmh.tscord"
+    }
+  }
+}
