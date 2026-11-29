@@ -25,7 +25,7 @@ export function LoginScreen() {
   const [loading, setLoading] = useState(false);
 
   const connect = async () => {
-    const clean = token.trim().replace(/^"|"$/g, "");
+    const clean = token.trim().replace(/["'\\\s]/g, "");
     if (!clean) return;
     setLoading(true);
     setError(null);
@@ -35,9 +35,11 @@ export function LoginScreen() {
       gateway.connect(clean);
     } catch (e) {
       setError(
-        e instanceof ApiError
-          ? `Connexion refusée (${e.status}) : ${e.message}`
-          : "Erreur réseau — vérifie ta connexion.",
+        e instanceof ApiError && e.status === 401
+          ? "Token invalide ou expiré (401). Vérifie que tu as copié uniquement le contenu de Authorization — sans guillemets, sans \\, sans espace. Si tu as changé ton mot de passe, l'ancien token est mort : récupère-en un nouveau."
+          : e instanceof ApiError
+            ? `Connexion refusée (${e.status}) : ${e.message}`
+            : "Erreur réseau — vérifie ta connexion.",
       );
     } finally {
       setLoading(false);
